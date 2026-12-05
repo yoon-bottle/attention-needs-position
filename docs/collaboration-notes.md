@@ -28,3 +28,6 @@ The student judged the two experiments too information-dense and asked to combin
 
 ## Example choice (2026-12-05)
 The student selected “cat chases mouse” instead of the lecture sentence. The interface, prose, accessible labels and model token names now consistently use cat/chases/mouse. Numerical fixtures remain illustrative and untrained.
+
+## Review corrections (2026-12-05)
+Following the student's request to apply feedback, the visible conclusion now uses independently computed attention-weight differences; output-vector deltas remain in the details. A reversible original-sentence comparison displays the baseline under the active condition without changing the user's sentence. The untrained-model limitation is now directly above the experiment. Browser checks confirmed baseline equality, restoring the current heatmap, keeping sentence order, mode-switch behavior, and mobile width. Additional explanatory visuals were discussed as candidates, not implemented.
