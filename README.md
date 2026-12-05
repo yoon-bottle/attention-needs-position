@@ -12,13 +12,13 @@ An English interactive article about permutation equivariance and positional enc
 
 One heatmap displays query-by-key attention probabilities. Rows and columns stay aligned as cat/chases/mouse; both axes map through the current sentence order. Colors have a fixed 0–100% scale. Outlined cells differ from the original sentence under the SAME condition (tolerance 1e-12). Percentages round to one decimal.
 
-The result describes whether any token-aligned output changed. Expand details for each word's maximum absolute feature difference. No output color strips, connection diagrams, or separate bar graphs compete with the heatmap.
+The visible result independently checks whether any token-aligned attention weight changed. “Show original sentence” reversibly displays the active condition’s original heatmap while preserving the user’s reordered sentence. Expand details for each word's maximum absolute feature difference. No output color strips, connection diagrams, or separate bar graphs compete with the heatmap.
 
 ## Numerical model
 `model.js` computes a single unmasked attention head with D=8. Embeddings and projection matrices are deterministic trigonometric fixtures, not trained representations. Position uses sinusoidal vectors at positions 0,1,2. All conditions share embeddings/projections. Values below 1e-12 are displayed as zero to suppress floating-point noise. Changed weights or outputs do not demonstrate grammatical or semantic understanding.
 
 ## Validation
-Four Node tests check all six permutations, carried-position equivariance, fixed-position sensitivity, finite outputs, and normalized rows. Browser checks cover all three modes, preserved order across mode changes, drag, keyboard moves, tap swaps, reset, numerical details, and mobile overflow. Rendered text including controls, expanded details and references is approximately 775 words.
+Four Node tests check all six permutations, carried-position equivariance, fixed-position sensitivity, finite outputs, and normalized rows. Browser checks cover all three modes, preserved order across mode changes, drag, keyboard moves, tap swaps, reset, numerical details, and mobile overflow. Rendered text including controls, expanded details and references is approximately 800 words.
 
 ## Assignment follow-up
 Review the explanation, record your own experiments and decisions, prepare the English AI Collaboration Report (maximum 3 pages), and retain actual AI chat logs separately. `docs/collaboration-notes.md` is a factual working record, not a final report or verbatim chat log. The lecture PDF and private chat history are not included in this public repository.
