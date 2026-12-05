@@ -1,6 +1,6 @@
 # Same words, different meaning
 
-An English interactive article about permutation equivariance and positional encoding. Draft for a deep learning assignment.
+An English interactive article about permutation equivariance and positional encoding. Created for a deep learning assignment.
 
 - Website: https://yoon-bottle.github.io/attention-needs-position/
 - No build or dependencies: `python3 -m http.server 4173`, then open http://localhost:4173.
