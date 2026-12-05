@@ -12,7 +12,7 @@ An English interactive article about permutation equivariance and positional enc
 
 One heatmap displays query-by-key attention probabilities. Rows and columns stay aligned as cat/chases/mouse; both axes map through the current sentence order. Colors have a fixed 0–100% scale. Outlined cells differ from the original sentence under the SAME condition (tolerance 1e-12). Percentages round to one decimal.
 
-The visible result independently checks whether any token-aligned attention weight changed. “Show original sentence” reversibly displays the active condition’s original heatmap while preserving the user’s reordered sentence. Expand details for each word's maximum absolute feature difference. No output color strips, connection diagrams, or separate bar graphs compete with the heatmap.
+The visible result independently checks whether any token-aligned attention weight changed. Expand details for each word's maximum absolute feature difference. No output color strips, connection diagrams, or separate bar graphs compete with the heatmap.
 
 ## Numerical model
 `model.js` computes a single unmasked attention head with D=8. Embeddings and projection matrices are deterministic trigonometric fixtures, not trained representations. Position uses sinusoidal vectors at positions 0,1,2. All conditions share embeddings/projections. Values below 1e-12 are displayed as zero to suppress floating-point noise. Changed weights or outputs do not demonstrate grammatical or semantic understanding.

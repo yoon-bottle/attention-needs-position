@@ -31,3 +31,6 @@ The student selected “cat chases mouse” instead of the lecture sentence. The
 
 ## Review corrections (2026-12-05)
 Following the student's request to apply feedback, the visible conclusion now uses independently computed attention-weight differences; output-vector deltas remain in the details. A reversible original-sentence comparison displays the baseline under the active condition without changing the user's sentence. The untrained-model limitation is now directly above the experiment. Browser checks confirmed baseline equality, restoring the current heatmap, keeping sentence order, mode-switch behavior, and mobile width. Additional explanatory visuals were discussed as candidates, not implemented.
+
+## Follow-up simplification (2026-12-05)
+The student requested removal of the original-sentence toggle and the extra pre-experiment model notice. Both were removed; the active-condition baseline calculation, attention-weight conclusion, and explanatory limitations in the article remain. Position-vector visualization is being discussed, not yet implemented.

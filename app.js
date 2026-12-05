@@ -4,7 +4,6 @@ let order = [0, 1, 2];
 let mode = 'none';
 let picked = null;
 let dragged = null;
-let showOriginal = false;
 const $ = selector => document.querySelector(selector);
 const positionLabel = id => ['p₁', 'p₂', 'p₃'][id];
 const format = value => value < 1e-12 ? '0.000000' : value.toFixed(6);
@@ -26,7 +25,6 @@ function move(id, target) {
   order.splice(from, 1);
   order.splice(target, 0, id);
   picked = null;
-  showOriginal = false;
   render();
   focusWord(id);
 }
@@ -34,7 +32,6 @@ function swap(a, b) {
   const i = order.indexOf(a), j = order.indexOf(b);
   [order[i], order[j]] = [order[j], order[i]];
   picked = null;
-  showOriginal = false;
   render();
 }
 function render() {
@@ -46,11 +43,6 @@ function render() {
   const original = order.every((id, slot) => id === slot);
   const weightChanged = tokens.some((_, id) => tokens.some((_, keyId) =>
     Math.abs(result.weights[order.indexOf(id)][order.indexOf(keyId)] - baseline.weights[id][keyId]) > 1e-12));
-  $('#compare').disabled = original;
-  $('#compare').textContent = showOriginal ? 'Back to your sentence' : 'Show original sentence';
-  $('#compare').setAttribute('aria-pressed', String(showOriginal));
-  $('#map-sentence').textContent = `${showOriginal ? 'Original' : 'Your sentence'}: ${showOriginal ? tokens.join(' ') : order.map(id => tokens[id]).join(' ')}`;
-  $('#map-condition').textContent = `Same condition: ${$('input[name="mode"]:checked + span').textContent}`;
   $('#mode-note').textContent = descriptions[mode];
   $('#slots').innerHTML = order.map((id, slot) => `<div class="slot" data-slot="${slot}"><span class="seat">SEAT ${slot + 1}</span><div class="word-bundle ${carry ? 'carried' : ''}"><button class="word ${picked === id ? 'picked' : ''}" draggable="true" data-word="${id}" aria-pressed="${picked === id}" aria-label="${tokens[id]}, seat ${slot + 1}. Tap another word to swap or use arrow keys.">${tokens[id]}${carry ? `<span class="position-tag">+ ${positionLabel(id)}</span>` : ''}</button>${mode === 'fixed' ? `<span class="position-tag fixed-tag">+ ${positionLabel(slot)}</span>` : ''}</div></div>`).join('');
   $('#move-help').textContent = picked === null ? 'Drag to move, tap two words to swap, or use ← / → on a word.' : `“${tokens[picked]}” selected. Tap another word to swap; tap it again to cancel.`;
@@ -88,7 +80,7 @@ function render() {
     };
   });
   $('#heatmap').innerHTML = `<table class="weight-table"><caption class="sr-only">Attention weights, rows are queries and columns are keys. Fixed word order: cat, chases, mouse.</caption><thead><tr><th scope="col"><span class="sr-only">Query / Key</span></th>${tokens.map(word => `<th scope="col">${word}</th>`).join('')}</tr></thead><tbody>${tokens.map((word, id) => `<tr><th scope="row">${word}</th>${tokens.map((key, keyId) => {
-    const value = showOriginal ? baseline.weights[id][keyId] : result.weights[order.indexOf(id)][order.indexOf(keyId)];
+    const value = result.weights[order.indexOf(id)][order.indexOf(keyId)];
     const before = baseline.weights[id][keyId];
     const changed = Math.abs(value - before) > 1e-12;
     return `<td class="${changed ? 'weight-changed' : ''}" style="background:${weightColor(value)};color:${value > .55 ? '#fff' : '#17264b'}" title="${word} → ${key}: ${(value * 100).toFixed(4)}%. Original: ${(before * 100).toFixed(4)}%.">${(value * 100).toFixed(1)}%</td>`;
@@ -102,13 +94,11 @@ function render() {
 $('fieldset.modes').onchange = event => {
   mode = event.target.value;
   picked = null;
-  showOriginal = false;
   render();
 };
-$('#compare').onclick = () => { showOriginal = !showOriginal; render(); };
 $('#swap').onclick = () => swap(0, 2);
 $('#reset').onclick = () => {
-  order = [0, 1, 2]; mode = 'none'; picked = null; showOriginal = false;
+  order = [0, 1, 2]; mode = 'none'; picked = null;
   $('input[value="none"]').checked = true;
   render();
 };
