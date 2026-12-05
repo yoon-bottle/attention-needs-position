@@ -37,3 +37,6 @@ The student requested removal of the original-sentence toggle and the extra pre-
 
 ## Position vectors made visible (2026-12-05)
 The student explicitly approved focusing the next visualization on position vectors and vector addition. AI implemented three selectable position-vector previews followed by cat embedding + position vector = attention input. Word and position vectors are shared with the actual attention calculation. The position previews use [-1,1]; all three addition charts use [-2,2] because sums can exceed 1. Numeric tests and browser checks verified the unchanged cat embedding, every selected position, exact component addition, keyboard access, and responsive layout. No new trained-model or semantic-understanding claim was introduced.
+
+## Minimal inline figure and length audit (2026-12-05)
+The student requested a cleaner vector visualization integrated into the article. AI removed the panel, large heading, duplicated position previews and boxed result. The three-position selector, actual vector addition and optional numbers remain. Verified the assignment's 1,200-word requirement (not a character limit): references excluded, all details expanded and UI included, maximum 832 words across 18 UI states. Character counts were also reported separately to avoid conflating the two limits.
