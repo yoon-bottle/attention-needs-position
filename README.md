@@ -22,3 +22,6 @@ Four Node tests check all six permutations, carried-position equivariance, fixed
 
 ## Assignment follow-up
 Review the explanation, record your own experiments and decisions, prepare the English AI Collaboration Report (maximum 3 pages), and retain actual AI chat logs separately. `docs/collaboration-notes.md` is a factual working record, not a final report or verbatim chat log. The lecture PDF and private chat history are not included in this public repository.
+
+## Position-vector visualization
+`vectors.js` adds a standalone explanation below “Give each seat an address.” Three selectable previews show the exact 8-dimensional sinusoidal position vectors on a shared [-1,1] scale. The cat embedding, selected position vector, and their sum use a shared [-2,2] scale. A table exposes rounded components; computations use full precision. `wordVector`, `positionVector`, and `inputVector` are shared with the attention model, avoiding a disconnected illustrative calculation. Five numerical tests now pass, including input identity and sinusoidal-formula checks. Browser checks cover all seats, unchanged cat embedding, exact displayed values, keyboard selection, mobile layout, and the existing experiment. Entire rendered page with both details sections open: approximately 1,000 words.

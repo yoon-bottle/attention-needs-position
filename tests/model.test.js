@@ -18,3 +18,22 @@ test('all attention rows are probability distributions and outputs are finite',(
  weights.forEach(row=>{assert.ok(row.every(v=>v>=0&&v<=1));assert.ok(Math.abs(row.reduce((a,b)=>a+b)-1)<1e-12);});
  assert.ok(outputs.flat().every(Number.isFinite));}
 });
+
+test('position visualization shares exact inputs with attention', async()=>{
+ const {wordVector,positionVector,inputVector}=await import('../model.js');
+ assert.deepEqual(positionVector(0),[0,1,0,1,0,1,0,1]);
+ const p=positionVector(1);
+ for(let k=0;k<4;k++){
+  assert.ok(Math.abs(p[k*2]-Math.sin(1/10000**(2*k/8)))<1e-12);
+  assert.ok(Math.abs(p[k*2+1]-Math.cos(1/10000**(2*k/8)))<1e-12);
+ }
+ const word=wordVector(0);
+ for(let seat=0;seat<3;seat++){
+  const order=[1,2];order.splice(seat,0,0);
+  const x=inputVector(0,seat);
+  assert.deepEqual(x,word.map((v,d)=>v+positionVector(seat)[d]));
+  assert.deepEqual(attention(order,true).inputs[seat],x);
+  assert.deepEqual(attention(order,true,true).inputs[seat],inputVector(0,0));
+ }
+ assert.deepEqual(wordVector(0),word);
+});

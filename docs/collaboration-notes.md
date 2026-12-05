@@ -34,3 +34,6 @@ Following the student's request to apply feedback, the visible conclusion now us
 
 ## Follow-up simplification (2026-12-05)
 The student requested removal of the original-sentence toggle and the extra pre-experiment model notice. Both were removed; the active-condition baseline calculation, attention-weight conclusion, and explanatory limitations in the article remain. Position-vector visualization is being discussed, not yet implemented.
+
+## Position vectors made visible (2026-12-05)
+The student explicitly approved focusing the next visualization on position vectors and vector addition. AI implemented three selectable position-vector previews followed by cat embedding + position vector = attention input. Word and position vectors are shared with the actual attention calculation. The position previews use [-1,1]; all three addition charts use [-2,2] because sums can exceed 1. Numeric tests and browser checks verified the unchanged cat embedding, every selected position, exact component addition, keyboard access, and responsive layout. No new trained-model or semantic-understanding claim was introduced.

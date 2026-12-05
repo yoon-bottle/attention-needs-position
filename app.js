@@ -1,4 +1,4 @@
-import {tokens, attention, delta} from './model.js?v=cat-5';
+import {tokens, attention, delta} from './model.js?v=vectors-8';
 
 let order = [0, 1, 2];
 let mode = 'none';
