@@ -1,4 +1,4 @@
-export const tokens = ['dog', 'bites', 'man'];
+export const tokens = ['cat', 'chases', 'mouse'];
 const D = 8;
 const embeddings = tokens.map((_, t) => Array.from({length:D}, (_,d) => Math.sin((t+1)*(d+1)*1.7)*0.8));
 const matrix = phase => Array.from({length:D},(_,i)=>Array.from({length:D},(_,j)=>Math.sin((i+1)*(j+2)+phase)/Math.sqrt(D)));

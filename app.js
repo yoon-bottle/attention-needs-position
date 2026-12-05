@@ -1,4 +1,4 @@
-import {tokens, attention, delta} from './model.js';
+import {tokens, attention, delta} from './model.js?v=cat-5';
 
 let order = [0, 1, 2];
 let mode = 'none';
@@ -78,7 +78,7 @@ function render() {
       dragged = null;
     };
   });
-  $('#heatmap').innerHTML = `<table class="weight-table"><caption class="sr-only">Attention weights, rows are queries and columns are keys. Fixed word order: dog, bites, man.</caption><thead><tr><th scope="col"><span class="sr-only">Query / Key</span></th>${tokens.map(word => `<th scope="col">${word}</th>`).join('')}</tr></thead><tbody>${tokens.map((word, id) => `<tr><th scope="row">${word}</th>${tokens.map((key, keyId) => {
+  $('#heatmap').innerHTML = `<table class="weight-table"><caption class="sr-only">Attention weights, rows are queries and columns are keys. Fixed word order: cat, chases, mouse.</caption><thead><tr><th scope="col"><span class="sr-only">Query / Key</span></th>${tokens.map(word => `<th scope="col">${word}</th>`).join('')}</tr></thead><tbody>${tokens.map((word, id) => `<tr><th scope="row">${word}</th>${tokens.map((key, keyId) => {
     const value = result.weights[order.indexOf(id)][order.indexOf(keyId)];
     const before = baseline.weights[id][keyId];
     const changed = Math.abs(value - before) > 1e-12;

@@ -8,9 +8,9 @@ An English interactive article about permutation equivariance and positional enc
 - GitHub Pages: `main`, `/ (root)`.
 
 ## One experiment, three conditions
-`app.js` holds one sentence order across three radio controls: no positions, positions fixed to seats, and original positions carried with words. Reorder by drag, tapping two words, keyboard arrows, or the dog/man swap button. Reset restores the original order and no-position condition. The former standalone position lab has been merged and its script removed.
+`app.js` holds one sentence order across three radio controls: no positions, positions fixed to seats, and original positions carried with words. Reorder by drag, tapping two words, keyboard arrows, or the cat/mouse swap button. Reset restores the original order and no-position condition. The former standalone position lab has been merged and its script removed.
 
-One heatmap displays query-by-key attention probabilities. Rows and columns stay aligned as dog/bites/man; both axes map through the current sentence order. Colors have a fixed 0–100% scale. Outlined cells differ from the original sentence under the SAME condition (tolerance 1e-12). Percentages round to one decimal.
+One heatmap displays query-by-key attention probabilities. Rows and columns stay aligned as cat/chases/mouse; both axes map through the current sentence order. Colors have a fixed 0–100% scale. Outlined cells differ from the original sentence under the SAME condition (tolerance 1e-12). Percentages round to one decimal.
 
 The result describes whether any token-aligned output changed. Expand details for each word's maximum absolute feature difference. No output color strips, connection diagrams, or separate bar graphs compete with the heatmap.
 

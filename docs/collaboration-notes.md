@@ -25,3 +25,6 @@ The student found the small collapsed control insufficient and requested a new i
 
 ## Consolidation into one compact experiment (2026-12-05)
 The student judged the two experiments too information-dense and asked to combine them. AI replaced the paired labs with one shared sentence and three conditions: no position, fixed positions, carried positions. A single identity-aligned heatmap remains visible; detailed output deltas are expandable. Connection diagrams, output strips, duplicate controls and bar charts were removed. Every comparison uses the original sentence under the currently selected condition, avoiding a misleading cross-condition baseline. Browser verification covered state preservation, all three expected outcomes, drag, keyboard, tap-to-swap, reset, expanded details, and mobile layout. Student feedback drove the simplification; these automated checks are AI contributions, not student-performed experiments.
+
+## Example choice (2026-12-05)
+The student selected “cat chases mouse” instead of the lecture sentence. The interface, prose, accessible labels and model token names now consistently use cat/chases/mouse. Numerical fixtures remain illustrative and untrained.
